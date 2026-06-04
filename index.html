@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satrangi — Luxury Fashion Pakistan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<div id="nav-root"></div>
+
+<!-- ─── HERO SLIDER ─────────────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <button class="hero-arrow prev" onclick="heroSlide(-1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-arrow next" onclick="heroSlide(1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <div id="hero-slides"></div>
+  <div class="hero-nav" id="hero-dots"></div>
+</section>
+
+<!-- ─── FEATURED CATEGORIES ─────────────────────────────────────────────── -->
+<section class="section" style="background:#FAF8F5">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-gold">Explore Our</p>
+      <h2 class="section-title">Shop By Category</h2>
+    </div>
+    <div class="categories-grid" id="categories-grid"></div>
+  </div>
+</section>
+
+<!-- ─── PROMO BANNERS ────────────────────────────────────────────────────── -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-gold">Featured</p>
+      <h2 class="section-title">Trending Now</h2>
+    </div>
+    <div class="promo-grid">
+      <!-- Large -->
+      <div class="promo-item promo-large">
+        <a href="pages/collection.html?cat=sale">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" alt="Sale">
+          <div class="promo-overlay"></div>
+          <div class="promo-content">
+            <span class="label-gold">Up to 50% Off</span>
+            <h3>Grand Summer Sale</h3>
+            <a class="promo-cta-btn" href="pages/collection.html?cat=sale">Shop Sale</a>
+          </div>
+        </a>
+      </div>
+      <!-- Small banners -->
+      <div class="promo-item promo-small">
+        <a href="pages/collection.html?cat=new-arrivals">
+          <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=600&q=80" alt="Eid">
+          <div class="promo-overlay"></div>
+          <div class="promo-content"><span class="label-gold">Festive Ready</span><h3>Eid Luxe Edit</h3><span class="promo-cta">Explore →</span></div>
+        </a>
+      </div>
+      <div class="promo-item promo-small">
+        <a href="pages/collection.html?cat=men">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men">
+          <div class="promo-overlay"></div>
+          <div class="promo-content"><span class="label-gold">Premium Kurtas</span><h3>Men's Collection</h3><span class="promo-cta">Shop Men →</span></div>
+        </a>
+      </div>
+      <div class="promo-item promo-small">
+        <a href="pages/collection.html?cat=kids">
+          <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=600&q=80" alt="Kids">
+          <div class="promo-overlay"></div>
+          <div class="promo-content"><span class="label-gold">Adorable Styles</span><h3>Kids Fashion</h3><span class="promo-cta">Shop Kids →</span></div>
+        </a>
+      </div>
+      <div class="promo-item promo-small">
+        <a href="pages/collection.html?cat=fragrances">
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80" alt="Frag">
+          <div class="promo-overlay"></div>
+          <div class="promo-content"><span class="label-gold">Flat 50% Off</span><h3>Fragrances</h3><span class="promo-cta">Shop Now →</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEW ARRIVALS ──────────────────────────────────────────────────────── -->
+<section class="section" style="background:#FAF8F5">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <p class="label-gold">Latest</p>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <a href="pages/collection.html?cat=new-arrivals" class="view-all">View All →</a>
+    </div>
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="all" onclick="filterArrivals('all',this)">All</button>
+      <button class="tab-btn" data-tab="unstitched" onclick="filterArrivals('unstitched',this)">Unstitched</button>
+      <button class="tab-btn" data-tab="ready-to-wear" onclick="filterArrivals('ready-to-wear',this)">Ready To Wear</button>
+      <button class="tab-btn" data-tab="men" onclick="filterArrivals('men',this)">Men</button>
+    </div>
+    <div class="products-grid" id="arrivals-grid"></div>
+  </div>
+</section>
+
+<!-- ─── SHOP SALE ─────────────────────────────────────────────────────────── -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <p style="color:#dc2626;font-size:11px;letter-spacing:.4em;text-transform:uppercase;font-weight:600;">Exclusive Deals</p>
+        <h2 class="section-title">Shop Sale</h2>
+      </div>
+      <a href="pages/collection.html?cat=sale" class="view-all">View All →</a>
+    </div>
+    <div class="sale-tabs">
+      <button class="sale-tab active" onclick="filterSale(50,this)">FLAT 50% OFF</button>
+      <button class="sale-tab" onclick="filterSale(40,this)">FLAT 40% OFF</button>
+      <button class="sale-tab" onclick="filterSale(30,this)">FLAT 30% OFF</button>
+      <button class="sale-tab" onclick="filterSale(20,this)">FLAT 20% OFF</button>
+    </div>
+    <div class="products-grid products-grid-3" id="sale-grid"></div>
+    <div class="load-more-wrap" style="margin-top:32px">
+      <a href="pages/collection.html?cat=sale" class="btn-outline">View All Sale Items</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MID BANNER ───────────────────────────────────────────────────────── -->
+<section class="mid-banner">
+  <div class="mid-banner-bg"></div>
+  <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=1920&q=80" alt="">
+  <div class="mid-banner-content">
+    <div class="deco-ring" style="width:160px;height:160px;top:-30px;left:-30px;"></div>
+    <div class="deco-ring" style="width:240px;height:240px;bottom:-60px;right:-60px;"></div>
+    <p class="label-gold" style="margin-bottom:8px">Limited Time Offer</p>
+    <h2>FLAT 50% OFF</h2>
+    <p>On New Arrivals, Fragrances & Cosmetics</p>
+    <div class="btn-group">
+      <a href="pages/collection.html?cat=sale" class="btn-gold">Shop Now</a>
+      <a href="pages/collection.html?cat=new-arrivals" class="btn-outline-white">New Arrivals</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COLLECTIONS ───────────────────────────────────────────────────────── -->
+<section class="section" style="background:#FAF8F5">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-gold">Curated For You</p>
+      <h2 class="section-title">Our Collections</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+
+      <!-- Women -->
+      <div class="collection-row">
+        <div class="collection-banner">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80" alt="Women">
+          <div class="collection-banner-overlay"></div>
+          <div class="collection-banner-content">
+            <span class="label-gold">New Season</span>
+            <h3>Women's Edit</h3>
+            <a href="pages/collection.html?cat=ready-to-wear">Explore All →</a>
+          </div>
+        </div>
+        <div class="collection-products">
+          <div class="collection-slider-wrap" style="position:relative">
+            <div class="collection-slider" id="women-slider"></div>
+            <button class="slider-nav-btn prev-btn" onclick="slideCollection('women-slider',-1)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="slider-nav-btn next-btn" onclick="slideCollection('women-slider',1)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Men -->
+      <div class="collection-row reverse">
+        <div class="collection-banner">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men">
+          <div class="collection-banner-overlay"></div>
+          <div class="collection-banner-content">
+            <span class="label-gold">Premium Styles</span>
+            <h3>Men's Collection</h3>
+            <a href="pages/collection.html?cat=men">Explore All →</a>
+          </div>
+        </div>
+        <div class="collection-products">
+          <div class="collection-slider-wrap" style="position:relative">
+            <div class="collection-slider" id="men-slider"></div>
+            <button class="slider-nav-btn prev-btn" onclick="slideCollection('men-slider',-1)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="slider-nav-btn next-btn" onclick="slideCollection('men-slider',1)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FRAGRANCES & BEAUTY ──────────────────────────────────────────────── -->
+<section class="frag-section">
+  <div class="frag-deco" style="width:120px;height:120px;top:20px;left:20px;"></div>
+  <div class="frag-deco" style="width:200px;height:200px;bottom:20px;right:20px;"></div>
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <p class="label-gold">Indulge in Luxury</p>
+        <h2 class="section-title" style="color:#fff">Fragrances & Beauty</h2>
+      </div>
+      <a href="pages/collection.html?cat=fragrances" class="view-all" style="color:rgba(255,255,255,.7)">View All →</a>
+    </div>
+    <div class="frag-grid">
+      <div class="frag-feature">
+        <a href="pages/collection.html?cat=fragrances">
+          <div class="frag-feature-img">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&q=80" alt="Fragrance Feature">
+          </div>
+          <div class="frag-feature-overlay"></div>
+          <div class="frag-feature-content">
+            <span class="badge badge-new">New Arrivals</span>
+            <h3>Oud Noir Collection</h3>
+            <p>Timeless fragrances for every occasion</p>
+            <a href="pages/collection.html?cat=fragrances">Shop Now →</a>
+          </div>
+        </a>
+      </div>
+      <div class="frag-products-grid" id="frag-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INSTAGRAM GALLERY ────────────────────────────────────────────────── -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-gold">Follow Us</p>
+      <h2 class="section-title">@satrangifashion</h2>
+      <p style="color:#6B6B6B;font-size:13px;margin-top:6px">Share your style with #SatrangiStyle</p>
+    </div>
+    <div class="insta-grid" id="insta-grid"></div>
+    <div class="load-more-wrap">
+      <a href="https://instagram.com" target="_blank" class="btn-outline">📸 Follow on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ──────────────────────────────────────────────────────────── -->
+<section class="section" style="background:#FAF8F5">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-gold">Testimonials</p>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div style="display:flex;justify-content:center;gap:3px;margin:10px 0 4px" id="overall-stars"></div>
+      <p style="font-size:13px;color:#6B6B6B">4.8 / 5 from over 10,000+ reviews</p>
+    </div>
+    <div style="position:relative;overflow:hidden">
+      <div class="reviews-slider" id="reviews-slider"></div>
+      <button class="slider-nav-btn prev-btn" onclick="slideReviews(-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="slider-nav-btn next-btn" onclick="slideReviews(1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ───────────────────────────────────────────────────────── -->
+<section class="newsletter-section">
+  <div class="deco" style="width:300px;height:300px;top:-120px;left:-120px;"></div>
+  <div class="deco" style="width:400px;height:400px;bottom:-160px;right:-160px;"></div>
+  <div class="newsletter-inner">
+    <div style="font-size:32px;margin-bottom:8px">✉️</div>
+    <p class="label-gold">Exclusive Access</p>
+    <h2>Subscribe & Save 10%</h2>
+    <p>Be the first to know about new collections, exclusive offers, and fashion inspiration. Subscribe and enjoy 10% off your first order.</p>
+    <div class="newsletter-form" id="newsletter-form">
+      <input type="email" id="nl-email" placeholder="Enter your email address">
+      <button onclick="subscribeNewsletter()">Subscribe →</button>
+    </div>
+    <p class="newsletter-note">By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script>
+// ─── Hero Slider ───────────────────────────────────────────────────────────
+let heroIndex = 0;
+let heroTimer;
+
+function buildHero() {
+  const slidesEl = document.getElementById('hero-slides');
+  const dotsEl = document.getElementById('hero-dots');
+  slidesEl.innerHTML = HERO_SLIDES.map((s, i) => `
+    <div class="hero-slide ${i===0?'active':''}" style="background-image:url('${s.bg}')">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">${s.subtitle}</p>
+        <h1 class="hero-title">${s.title}</h1>
+        <a href="${s.link}" class="hero-cta">${s.cta}</a>
+      </div>
+    </div>`).join('');
+  dotsEl.innerHTML = HERO_SLIDES.map((_, i) =>
+    `<button class="hero-dot ${i===0?'active':''}" onclick="goHeroSlide(${i})"></button>`
+  ).join('');
+  startHeroAuto();
+}
+
+function goHeroSlide(n) {
+  document.querySelectorAll('.hero-slide').forEach((s,i) => s.classList.toggle('active', i===n));
+  document.querySelectorAll('.hero-dot').forEach((d,i) => d.classList.toggle('active', i===n));
+  heroIndex = n;
+}
+
+function heroSlide(dir) {
+  clearTimeout(heroTimer);
+  heroIndex = (heroIndex + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
+  goHeroSlide(heroIndex);
+  startHeroAuto();
+}
+
+function startHeroAuto() {
+  clearTimeout(heroTimer);
+  heroTimer = setTimeout(() => { heroSlide(1); }, 5000);
+}
+
+// ─── Categories ───────────────────────────────────────────────────────────
+function buildCategories() {
+  document.getElementById('categories-grid').innerHTML = CATEGORIES.map(c => `
+    <div class="cat-item">
+      <a href="pages/collection.html?cat=${c.slug}">
+        <div class="cat-circle"><img src="${c.img}" alt="${c.name}" loading="lazy"></div>
+        <p class="cat-name">${c.name}</p>
+      </a>
+    </div>`).join('');
+}
+
+// ─── New Arrivals ──────────────────────────────────────────────────────────
+function filterArrivals(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let products = PRODUCTS.filter(p => !['fragrances','beauty'].includes(p.category));
+  if (tab !== 'all') products = products.filter(p => p.category === tab);
+  document.getElementById('arrivals-grid').innerHTML = products.slice(0,8).map(p => renderProductCard(p)).join('');
+}
+
+// ─── Sale ──────────────────────────────────────────────────────────────────
+let currentSaleMin = 50;
+function filterSale(minDiscount, btn) {
+  currentSaleMin = minDiscount;
+  document.querySelectorAll('.sale-tab').forEach(b => b.classList.remove('active'));
+  btn?.classList.add('active');
+  const maxDiscount = minDiscount === 20 ? 30 : minDiscount === 30 ? 40 : minDiscount === 40 ? 50 : 100;
+  const products = PRODUCTS.filter(p => p.discount >= minDiscount && (minDiscount === 50 ? true : p.discount < maxDiscount));
+  const grid = document.getElementById('sale-grid');
+  if (products.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:#6B6B6B">No products in this category. Check back soon!</div>';
+  } else {
+    grid.innerHTML = products.slice(0,6).map(p => renderProductCard(p)).join('');
+  }
+}
+
+// ─── Collections Slider ───────────────────────────────────────────────────
+function buildCollections() {
+  const women = PRODUCTS.filter(p => ['unstitched','ready-to-wear'].includes(p.category)).slice(0,6);
+  const men = PRODUCTS.filter(p => p.category === 'men').slice(0,6);
+  document.getElementById('women-slider').innerHTML = women.map(p => renderProductCard(p)).join('');
+  document.getElementById('men-slider').innerHTML = men.map(p => renderProductCard(p)).join('');
+}
+
+const sliderOffsets = {};
+function slideCollection(sliderId, dir) {
+  const slider = document.getElementById(sliderId);
+  if (!slider) return;
+  const cards = slider.querySelectorAll('.product-card');
+  if (!cards.length) return;
+  const cardW = cards[0].offsetWidth + 12;
+  const visible = Math.floor(slider.parentElement.offsetWidth / cardW);
+  const max = Math.max(0, cards.length - visible);
+  sliderOffsets[sliderId] = Math.min(max, Math.max(0, (sliderOffsets[sliderId] || 0) + dir));
+  slider.style.transform = `translateX(-${sliderOffsets[sliderId] * cardW}px)`;
+}
+
+// ─── Fragrances ───────────────────────────────────────────────────────────
+function buildFragrances() {
+  const frags = PRODUCTS.filter(p => p.category === 'fragrances').slice(0,4);
+  document.getElementById('frag-grid').innerHTML = frags.map(p => renderProductCard(p)).join('');
+}
+
+// ─── Instagram ────────────────────────────────────────────────────────────
+function buildInstagram() {
+  document.getElementById('insta-grid').innerHTML = INSTAGRAM_POSTS.map(url => `
+    <div class="insta-item">
+      <img src="${url}" alt="Instagram" loading="lazy">
+      <div class="insta-item-overlay">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+    </div>`).join('');
+}
+
+// ─── Reviews ──────────────────────────────────────────────────────────────
+let reviewOffset = 0;
+function buildReviews() {
+  document.getElementById('overall-stars').innerHTML = starsHTML(5, 16);
+  document.getElementById('reviews-slider').innerHTML = REVIEWS.map(r => `
+    <div class="review-card">
+      <div class="review-quote">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zm12 0c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+      </div>
+      <div class="review-rating">${starsHTML(r.rating, 12)}</div>
+      <p class="review-text">"${r.comment}"</p>
+      <div class="review-author">
+        <img src="${r.avatar}" alt="${r.name}" loading="lazy">
+        <div><p class="review-author-name">${r.name}</p><p class="review-author-meta">${r.location} · ${r.date}</p></div>
+      </div>
+    </div>`).join('');
+}
+
+function slideReviews(dir) {
+  const slider = document.getElementById('reviews-slider');
+  const cards = slider.querySelectorAll('.review-card');
+  if (!cards.length) return;
+  const cardW = cards[0].offsetWidth + 20;
+  const visible = Math.floor(slider.parentElement.offsetWidth / cardW);
+  const max = Math.max(0, cards.length - visible);
+  reviewOffset = Math.min(max, Math.max(0, reviewOffset + dir));
+  slider.style.transform = `translateX(-${reviewOffset * cardW}px)`;
+}
+
+// ─── Newsletter ───────────────────────────────────────────────────────────
+function subscribeNewsletter() {
+  const email = document.getElementById('nl-email').value.trim();
+  if (!email || !email.includes('@')) { alert('Please enter a valid email'); return; }
+  document.getElementById('newsletter-form').innerHTML = `
+    <div style="background:#1A1A1A;color:#fff;padding:20px 32px;text-align:center;margin:0 auto">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px">Thank You for Subscribing!</p>
+      <p style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px">Your discount code has been sent to ${email}</p>
+    </div>`;
+  showToast('Subscribed successfully! Check your email for 10% off code.');
+}
+
+// ─── Init ──────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  injectNavbar();
+  injectFooter();
+  buildHero();
+  buildCategories();
+  filterArrivals('all', document.querySelector('.tab-btn'));
+  filterSale(50, document.querySelector('.sale-tab'));
+  buildCollections();
+  buildFragrances();
+  buildInstagram();
+  buildReviews();
+});
+</script>
+</body>
+</html>

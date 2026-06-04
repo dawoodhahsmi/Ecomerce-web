@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist — Satrangi</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<div class="breadcrumb">
+  <div class="container">
+    <p><a href="../index.html">Home</a> / My Wishlist</p>
+  </div>
+</div>
+
+<div class="page-hero" style="padding:36px 0">
+  <p class="label-gold">Your</p>
+  <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,50px);font-weight:300">My Wishlist</h1>
+  <p id="wish-count-text" style="color:rgba(255,255,255,.45);font-size:13px;margin-top:6px">0 items saved</p>
+</div>
+
+<div class="container" style="padding-top:32px;padding-bottom:64px">
+  <div id="wishlist-root"></div>
+</div>
+
+<div id="footer-root"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/components.js"></script>
+<script>
+function renderWishlist() {
+  const items = Wishlist.get();
+  const root = document.getElementById('wishlist-root');
+  document.getElementById('wish-count-text').textContent = `${items.length} item${items.length !== 1 ? 's' : ''} saved`;
+
+  if (items.length === 0) {
+    root.innerHTML = `
+      <div class="empty-cart">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#E8E0D5" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <h2>Your wishlist is empty</h2>
+        <p>Save items you love by clicking the heart icon on any product.</p>
+        <a href="../index.html" class="btn-gold" style="display:inline-block;margin-top:4px">Explore Products</a>
+      </div>`;
+    return;
+  }
+
+  root.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <p style="font-size:13px;color:#6B6B6B">${items.length} saved item${items.length > 1 ? 's' : ''}</p>
+      <button onclick="moveAllToCart()" style="background:#1A1A1A;color:#fff;padding:10px 22px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:background .2s" onmouseover="this.style.background='#C9A96E'" onmouseout="this.style.background='#1A1A1A'">
+        Move All to Cart
+      </button>
+    </div>
+    <div class="wishlist-grid">
+      ${items.map(product => `
+        <div class="product-card" id="wp-${product.id}">
+          <a href="product.html?id=${product.id}" class="product-link">
+            <div class="product-img-wrap">
+              <img src="${product.img}" alt="${product.name}" loading="lazy" class="product-img"
+                onmouseover="this.src='${product.img2 || product.img}'"
+                onmouseout="this.src='${product.img}'">
+              ${product.badge ? `<div class="product-badges"><span class="badge badge-${product.badge.toLowerCase()}">${product.badge}</span></div>` : ''}
+              <div class="product-actions" style="opacity:1">
+                <button class="action-btn wished" onclick="event.preventDefault();removeFromWish(${product.id})" title="Remove from Wishlist">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <button class="add-cart-btn" onclick="event.preventDefault();addWishItemToCart(${product.id})">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Move to Cart
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-cat">${product.category}</p>
+              <h3 class="product-name">${product.name}</h3>
+              <div class="product-rating">${starsHTML(product.rating || 4.5, 10)}<span>(${product.reviews || 0})</span></div>
+              <div class="product-price">
+                <span class="price-now">PKR ${product.price.toLocaleString()}</span>
+                ${product.originalPrice ? `<span class="price-old">PKR ${product.originalPrice.toLocaleString()}</span>` : ''}
+              </div>
+            </div>
+          </a>
+        </div>`).join('')}
+    </div>`;
+}
+
+function removeFromWish(id) {
+  const items = Wishlist.get();
+  const product = items.find(p => p.id === id);
+  Wishlist.toggle(product || { id });
+  renderWishlist();
+  showToast('Removed from wishlist');
+}
+
+function addWishItemToCart(id) {
+  const product = Wishlist.get().find(p => p.id === id);
+  if (!product) return;
+  Cart.add(product, null);
+  showToast(`${product.name} added to cart`);
+}
+
+function moveAllToCart() {
+  Wishlist.get().forEach(p => Cart.add(p, null));
+  showToast(`${Wishlist.get().length} items moved to cart`);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  injectNavbar();
+  injectFooter();
+  renderWishlist();
+});
+</script>
+</body>
+</html>

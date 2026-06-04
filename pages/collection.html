@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Satrangi</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div id="nav-root"></div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="container">
+    <p><a href="../index.html">Home</a> / <span id="bc-cat">Collection</span></p>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <p class="label-gold" id="hero-label">Browse</p>
+  <h1 id="page-title">All Products</h1>
+  <p id="page-count">Loading...</p>
+</div>
+
+<div class="container" style="padding-top:28px;padding-bottom:64px">
+
+  <!-- Toolbar -->
+  <div class="shop-toolbar">
+    <div class="toolbar-left">
+      <button class="filter-btn" onclick="toggleFilters()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        Filters
+      </button>
+      <span class="results-count" id="results-count">0 products</span>
+    </div>
+    <div class="toolbar-right">
+      <select class="sort-select" id="sort-select" onchange="applySort()">
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="discount">Highest Discount</option>
+        <option value="rating">Best Rated</option>
+        <option value="reviews">Most Reviewed</option>
+      </select>
+      <div class="grid-btns">
+        <button class="grid-btn active" id="grid4-btn" onclick="setGrid(4)" title="4 columns">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="grid-btn" id="grid2-btn" onclick="setGrid(2)" title="2 columns">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18"/><rect x="13" y="3" width="8" height="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Panel -->
+  <div class="filter-panel" id="filter-panel">
+    <div class="filter-panel-grid">
+      <div class="filter-group">
+        <h5>Category</h5>
+        <div class="filter-tags" id="filter-cats"></div>
+      </div>
+      <div class="filter-group">
+        <h5>Discount</h5>
+        <div class="filter-tags">
+          <button class="filter-tag" data-filter="discount" data-val="50" onclick="toggleFilter(this)">50% and above</button>
+          <button class="filter-tag" data-filter="discount" data-val="40" onclick="toggleFilter(this)">40% and above</button>
+          <button class="filter-tag" data-filter="discount" data-val="30" onclick="toggleFilter(this)">30% and above</button>
+          <button class="filter-tag" data-filter="discount" data-val="20" onclick="toggleFilter(this)">20% and above</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h5>Price Range</h5>
+        <div class="filter-tags">
+          <button class="filter-tag" data-filter="price" data-val="0-2000" onclick="toggleFilter(this)">Under PKR 2,000</button>
+          <button class="filter-tag" data-filter="price" data-val="2000-5000" onclick="toggleFilter(this)">PKR 2,000–5,000</button>
+          <button class="filter-tag" data-filter="price" data-val="5000-10000" onclick="toggleFilter(this)">PKR 5,000–10,000</button>
+          <button class="filter-tag" data-filter="price" data-val="10000-99999" onclick="toggleFilter(this)">Above PKR 10,000</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+      <button onclick="clearFilters()" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:inherit;">Clear All Filters</button>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid" id="products-grid"></div>
+
+  <!-- Empty State -->
+  <div id="empty-state" style="display:none;text-align:center;padding:64px 20px;color:#6B6B6B">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:10px">No products found</p>
+    <p style="font-size:13px">Try changing your filters or browse all products.</p>
+    <button onclick="clearFilters()" style="margin-top:20px;border:1px solid #1A1A1A;padding:12px 32px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:inherit;background:#fff;">Clear Filters</button>
+  </div>
+
+  <!-- Load More -->
+  <div class="load-more-wrap" id="load-more-wrap">
+    <button class="btn-outline" onclick="loadMore()">Load More</button>
+  </div>
+
+</div>
+
+<div id="footer-root"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/components.js"></script>
+<script>
+let activeCategory = '';
+let activeFilters = { discount: null, price: null };
+let activeSort = 'newest';
+let gridCols = 4;
+let displayCount = 12;
+let searchQuery = '';
+
+function getParams() {
+  const params = new URLSearchParams(window.location.search);
+  activeCategory = params.get('cat') || '';
+  searchQuery = params.get('search') || '';
+}
+
+function getTitle() {
+  if (searchQuery) return `Search: "${searchQuery}"`;
+  const map = {
+    'sale': 'Sale', 'new-arrivals': 'New Arrivals', 'unstitched': 'Unstitched',
+    'ready-to-wear': 'Ready To Wear', 'men': "Men's Collection", 'fragrances': 'Fragrances',
+    'beauty': 'Beauty', 'kids': 'Kids', '': 'All Products'
+  };
+  return map[activeCategory] || activeCategory.replace(/-/g,' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function getFilteredProducts() {
+  let products = [...PRODUCTS];
+
+  // Category / Sale filter
+  if (activeCategory === 'sale') {
+    products = products.filter(p => p.discount >= 20);
+  } else if (activeCategory === 'new-arrivals') {
+    products = products.filter(p => p.badge === 'NEW' || p.discount < 30);
+  } else if (activeCategory) {
+    products = products.filter(p => p.category === activeCategory);
+  }
+
+  // Search
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    products = products.filter(p =>
+      p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) ||
+      (p.badge && p.badge.toLowerCase().includes(q))
+    );
+  }
+
+  // Discount filter
+  if (activeFilters.discount) {
+    products = products.filter(p => p.discount >= parseInt(activeFilters.discount));
+  }
+
+  // Price filter
+  if (activeFilters.price) {
+    const [min, max] = activeFilters.price.split('-').map(Number);
+    products = products.filter(p => p.price >= min && p.price <= max);
+  }
+
+  // Sort
+  if (activeSort === 'price-asc') products.sort((a,b) => a.price - b.price);
+  else if (activeSort === 'price-desc') products.sort((a,b) => b.price - a.price);
+  else if (activeSort === 'discount') products.sort((a,b) => b.discount - a.discount);
+  else if (activeSort === 'rating') products.sort((a,b) => b.rating - a.rating);
+  else if (activeSort === 'reviews') products.sort((a,b) => b.reviews - a.reviews);
+
+  return products;
+}
+
+function renderGrid() {
+  const products = getFilteredProducts();
+  const grid = document.getElementById('products-grid');
+  const empty = document.getElementById('empty-state');
+  const loadMoreWrap = document.getElementById('load-more-wrap');
+
+  document.getElementById('page-title').textContent = getTitle();
+  document.getElementById('bc-cat').textContent = getTitle();
+  document.getElementById('page-count').textContent = `${products.length} Products`;
+  document.getElementById('results-count').textContent = `${products.length} products`;
+  document.title = `${getTitle()} — Satrangi`;
+
+  if (products.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    loadMoreWrap.style.display = 'none';
+  } else {
+    empty.style.display = 'none';
+    const shown = products.slice(0, displayCount);
+    grid.innerHTML = shown.map(p => renderProductCard(p, '../')).join('');
+    loadMoreWrap.style.display = products.length > displayCount ? 'block' : 'none';
+  }
+}
+
+function loadMore() {
+  displayCount += 8;
+  renderGrid();
+}
+
+function applySort() {
+  activeSort = document.getElementById('sort-select').value;
+  displayCount = 12;
+  renderGrid();
+}
+
+function setGrid(n) {
+  gridCols = n;
+  const grid = document.getElementById('products-grid');
+  grid.className = `products-grid ${n === 2 ? 'products-grid-2' : ''}`;
+  document.getElementById('grid4-btn').classList.toggle('active', n === 4);
+  document.getElementById('grid2-btn').classList.toggle('active', n === 2);
+  renderGrid();
+}
+
+function toggleFilters() {
+  document.getElementById('filter-panel').classList.toggle('open');
+}
+
+function toggleFilter(btn) {
+  const filterType = btn.dataset.filter;
+  const val = btn.dataset.val;
+  // Deselect others in same group
+  document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => b.classList.remove('active'));
+  if (activeFilters[filterType] === val) {
+    activeFilters[filterType] = null;
+  } else {
+    activeFilters[filterType] = val;
+    btn.classList.add('active');
+  }
+  displayCount = 12;
+  renderGrid();
+}
+
+function clearFilters() {
+  activeFilters = { discount: null, price: null };
+  document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#filter-cats .filter-tag').forEach(b => b.classList.remove('active'));
+  displayCount = 12;
+  renderGrid();
+}
+
+function buildCategoryFilters() {
+  const cats = [...new Set(CATEGORIES.map(c => c.slug))];
+  document.getElementById('filter-cats').innerHTML = cats.map(c => {
+    const label = CATEGORIES.find(x => x.slug === c)?.name || c;
+    return `<button class="filter-tag ${activeCategory === c ? 'active' : ''}" 
+      onclick="window.location.href='collection.html?cat=${c}'">${label}</button>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  injectNavbar();
+  injectFooter();
+  getParams();
+  buildCategoryFilters();
+  renderGrid();
+});
+</script>
+</body>
+</html>
